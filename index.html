@@ -1,0 +1,494 @@
+<!DOCTYPE html>
+<html lang="az">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NovaXads - Monetization Platform</title>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        :root {
+            --primary-dark: #251E50; /* Tünd Bənövşəyi */
+            --primary-purple: #6C5CE7; /* Açiq Bənövşəyi */
+            --accent-green: #E3F9D6; /* Açıq Yaşıl Fon */
+            --green-text: #3D7A2A;
+            --bg-light: #F8F9FD;
+            --text-dark: #1A1A2E;
+            --text-grey: #555555;
+            --white: #FFFFFF;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: var(--bg-light);
+            color: var(--text-dark);
+            line-height: 1.6;
+        }
+
+        /* Header */
+        header {
+            background-color: var(--white);
+            padding: 15px 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .logo {
+            font-size: 24px;
+            font-weight: 700;
+            color: var(--primary-dark);
+            letter-spacing: -0.5px;
+        }
+        
+        .logo span {
+            color: var(--primary-purple);
+        }
+
+        .menu-icon {
+            font-size: 24px;
+            color: var(--primary-dark);
+        }
+
+        /* Container */
+        .container {
+            max-width: 600px; /* Mobile-first view simulation */
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Hero Section */
+        .hero {
+            text-align: center;
+            padding: 40px 0;
+        }
+
+        .hero h1 {
+            font-size: 32px;
+            font-weight: 700;
+            color: var(--primary-dark);
+            margin-bottom: 15px;
+            line-height: 1.2;
+        }
+
+        .hero p {
+            font-size: 14px;
+            color: var(--text-grey);
+            margin-bottom: 30px;
+        }
+
+        .btn-primary {
+            background-color: var(--primary-dark);
+            color: var(--white);
+            padding: 15px 40px;
+            border-radius: 12px;
+            text-decoration: none;
+            font-weight: 600;
+            display: inline-block;
+            transition: transform 0.2s;
+        }
+
+        .btn-primary:active {
+            transform: scale(0.98);
+        }
+
+        /* Grid Cards */
+        .grid-section {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+            margin-bottom: 40px;
+        }
+
+        .card {
+            background-color: var(--primary-purple);
+            border-radius: 18px;
+            padding: 20px;
+            color: var(--white);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            height: 140px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .card i {
+            font-size: 32px;
+            margin-bottom: 10px;
+            position: relative;
+            z-index: 2;
+        }
+
+        .card span {
+            font-weight: 500;
+            font-size: 14px;
+            position: relative;
+            z-index: 2;
+        }
+
+        /* Decorative circle on cards */
+        .card::after {
+            content: '';
+            position: absolute;
+            width: 60px;
+            height: 60px;
+            background-color: rgba(255,255,255,0.2);
+            border-radius: 50%;
+            top: 20px;
+            right: 20px;
+        }
+
+        /* Dark CTA Section */
+        .dark-cta {
+            background-color: var(--primary-dark);
+            color: var(--white);
+            text-align: center;
+            padding: 40px 20px;
+            border-radius: 25px;
+            margin: 20px 0 40px 0;
+        }
+
+        .dark-cta h2 {
+            font-size: 26px;
+            font-weight: 600;
+            margin-bottom: 15px;
+            color: #A8E6CF; /* Light Green text */
+        }
+
+        .dark-cta p {
+            font-size: 14px;
+            opacity: 0.9;
+            margin-bottom: 25px;
+            color: #ddd;
+        }
+
+        .btn-white {
+            background-color: var(--white);
+            color: var(--primary-dark);
+            padding: 12px 30px;
+            border-radius: 10px;
+            text-decoration: none;
+            font-weight: 700;
+            display: inline-block;
+        }
+
+        /* Features Section */
+        .feature-block {
+            background-color: var(--white);
+            padding: 30px 20px;
+            border-radius: 20px;
+            margin-bottom: 30px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.03);
+        }
+
+        .section-title {
+            font-size: 22px;
+            font-weight: 700;
+            color: var(--primary-dark);
+            margin-bottom: 10px;
+            text-align: center;
+        }
+
+        .tags-container {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 10px;
+            margin: 20px 0;
+        }
+
+        .tag {
+            border: 1px solid var(--primary-dark);
+            padding: 8px 16px;
+            border-radius: 20px;
+            font-size: 13px;
+            font-weight: 500;
+            color: var(--primary-dark);
+        }
+
+        .tag.active {
+            background-color: var(--primary-dark);
+            color: var(--white);
+        }
+
+        /* Algorithm Box */
+        .algo-box {
+            background-color: var(--accent-green);
+            padding: 25px;
+            border-radius: 20px;
+            margin: 20px 0;
+            position: relative;
+        }
+
+        .algo-icon {
+            width: 50px;
+            height: 50px;
+            background: white;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 15px;
+            color: var(--primary-purple);
+            font-size: 20px;
+        }
+
+        .algo-title {
+            font-weight: 700;
+            color: var(--primary-dark);
+            margin-bottom: 5px;
+        }
+
+        /* Popunder Details */
+        .popunder-header {
+            font-size: 20px;
+            font-weight: 700;
+            margin-bottom: 15px;
+        }
+
+        .feature-list {
+            list-style: none;
+            margin-top: 20px;
+        }
+
+        .feature-list li {
+            display: flex;
+            align-items: flex-start;
+            margin-bottom: 15px;
+            font-size: 14px;
+        }
+
+        .feature-list li .icon-check {
+            background-color: var(--accent-green);
+            color: var(--green-text);
+            border-radius: 50%;
+            width: 24px;
+            height: 24px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 10px;
+            flex-shrink: 0;
+            font-size: 12px;
+        }
+
+        /* Diagram Flow */
+        .diagram-flow {
+            text-align: center;
+            margin: 30px 0;
+        }
+        
+        .flow-step {
+            padding: 15px;
+            margin-bottom: 10px;
+        }
+
+        .flow-box {
+            background: #fff;
+            padding: 20px;
+            border-radius: 15px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+            display: inline-block;
+            max-width: 80%;
+        }
+
+        .flow-line {
+            height: 20px;
+            width: 2px;
+            background: #ccc;
+            margin: 0 auto;
+        }
+
+        .multi-tag-box {
+            background-color: var(--primary-purple);
+            color: white;
+            padding: 15px 40px;
+            border-radius: 15px;
+            font-weight: 700;
+            display: inline-block;
+            margin: 10px 0;
+        }
+
+        /* Footer */
+        footer {
+            text-align: center;
+            padding: 30px;
+            font-size: 12px;
+            color: #888;
+            border-top: 1px solid #eee;
+            margin-top: 40px;
+        }
+
+    </style>
+</head>
+<body>
+
+    <!-- Header -->
+    <header>
+        <div class="logo">Nova<span>Xads</span></div>
+        <div class="menu-icon">
+            <i class="fas fa-bars"></i>
+        </div>
+    </header>
+
+    <div class="container">
+        
+        <!-- Hero Section -->
+        <section class="hero">
+            <h1>Monetize every audience type</h1>
+            <p>No matter what audience and web or mobile traffic you want to monetize, we are ready to meet your expectations for outstanding balance between revenue and experience for your users.</p>
+            <a href="#" class="btn-primary">START EARNING</a>
+        </section>
+
+        <!-- Audience Grid -->
+        <div class="grid-section">
+            <div class="card">
+                <i class="fas fa-globe"></i>
+                <span>Websites</span>
+            </div>
+            <div class="card">
+                <i class="fab fa-telegram-plane"></i>
+                <span>Telegram Mini Apps</span>
+            </div>
+            <div class="card">
+                <i class="fas fa-users"></i>
+                <span>Social Traffic</span>
+            </div>
+            <div class="card">
+                <i class="fas fa-envelope-open-text"></i>
+                <span>Email</span>
+            </div>
+            <div class="card">
+                <i class="fas fa-play-circle"></i>
+                <span>Paid Traffic</span>
+            </div>
+            <div class="card">
+                <i class="fas fa-cloud-upload-alt"></i>
+                <span>Remnant Inventory</span>
+            </div>
+        </div>
+
+        <!-- Dark CTA Section -->
+        <section class="dark-cta">
+            <h2>Meet a new era of AI audience monetization for revenues beyond expectations</h2>
+            <p>Discover untapped opportunities to generate better profits with pioneering monetization technologies.</p>
+            <a href="#" class="btn-white">MONETIZE WITH AI</a>
+        </section>
+
+        <!-- MultiTag Section -->
+        <section class="feature-block">
+            <h2 class="section-title">MultiTag – Your master key to intelligent ad inventory monetization</h2>
+            
+            <div class="diagram-flow">
+                <div class="flow-step">
+                    <div class="flow-box" style="background-color: var(--accent-green); color: var(--primary-dark); font-weight:600;">
+                        Advertisers' campaigns
+                    </div>
+                </div>
+                <div class="flow-line"></div>
+                <div class="flow-step">
+                    <p style="font-size: 13px; margin-bottom: 5px;">The Smart Auto-Optimization Algorithm selects the most suitable ads for each user</p>
+                </div>
+                <div class="flow-line"></div>
+                <div class="multi-tag-box">MultiTag</div>
+                
+                <div style="display: flex; gap: 10px; justify-content: center; margin-top: 15px; flex-wrap: wrap;">
+                    <span style="background:#f4f6ff; padding: 8px 12px; border-radius: 8px; font-size: 12px;"><i class="fas fa-check-circle" style="color:var(--primary-purple)"></i> Push Notifications</span>
+                    <span style="background:#f4f6ff; padding: 8px 12px; border-radius: 8px; font-size: 12px;"><i class="fas fa-check-circle" style="color:var(--primary-purple)"></i> In-Page Push</span>
+                    <span style="background:#f4f6ff; padding: 8px 12px; border-radius: 8px; font-size: 12px;"><i class="fas fa-check-circle" style="color:var(--primary-purple)"></i> Vignette Banner</span>
+                    <span style="background:#f4f6ff; padding: 8px 12px; border-radius: 8px; font-size: 12px;"><i class="fas fa-check-circle" style="color:var(--primary-purple)"></i> Popunder (OnClick)</span>
+                </div>
+            </div>
+
+            <div class="algo-box">
+                <div style="text-align: center;">
+                    <h3 style="font-size: 16px; font-weight: 700; margin-bottom: 10px;">High Ad Relevance</h3>
+                    <p style="font-size: 14px;">leads to increased CPM rates and maximum audience monetization</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- AI Technology Section -->
+        <section class="feature-block" style="background-color: var(--accent-green);">
+            <p style="font-size: 16px; font-weight: 500; margin-bottom: 20px;">
+                An <strong>AI-based technology</strong> that leverages ad formats to help you monetize every aspect of your ad inventory, automates the ad selection, and boosts CPM rates.
+            </p>
+            
+            <div style="display: flex; align-items: center; gap: 15px;">
+                <div class="algo-icon">
+                    <i class="fas fa-cube"></i>
+                </div>
+                <div>
+                    <div class="algo-title">The most advanced intellectual algorithm</div>
+                    <div style="font-size: 14px; color: #555;">of advertising delivery</div>
+                </div>
+            </div>
+
+            <div style="display: flex; align-items: center; gap: 15px; margin-top: 20px;">
+                <div class="algo-icon">
+                    <i class="fas fa-chart-line"></i>
+                </div>
+                <div>
+                    <div class="algo-title">Generate higher yield</div>
+                    <div style="font-size: 14px; color: #555;">by up to <strong>53%</strong></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Ad Formats -->
+        <section class="feature-block">
+            <h2 class="section-title">Scale ad inventory with 5 AI-enhanced ad formats</h2>
+            <p style="text-align: center; font-size: 14px; color: #666; margin-bottom: 20px;">Cover 100% of your web, mobile & Telegram Mini App traffic with our smart and user-friendly solutions</p>
+            
+            <div class="tags-container">
+                <div class="tag active">Popunder</div>
+                <div class="tag">Push</div>
+                <div class="tag">Vignette Banner</div>
+                <div class="tag">In-Page Push</div>
+                <div class="tag">SmartLink</div>
+            </div>
+        </section>
+
+        <!-- Popunder Details -->
+        <section class="feature-block">
+            <div class="popunder-header">Popunder / Pop Ads</div>
+            <p style="font-size: 15px; line-height: 1.7;">
+                Popunder or Onclick ads are a <strong>monetization powerhouse</strong> and one of our top-performing ad formats in terms of revenue.
+            </p>
+            <ul class="feature-list">
+                <li>
+                    <div class="icon-check"><i class="fas fa-plus"></i></div>
+                    <div>These full-tab ads appear in the new browser tab, allowing you to monetize every visitor.</div>
+                </li>
+                <li>
+                    <div class="icon-check"><i class="fas fa-plus"></i></div>
+                    <div>Fully compatible with banners & AdSense.</div>
+                </li>
+            </ul>
+        </section>
+
+    </div>
+
+    <footer>
+        <p>&copy; 2026 NovaXads. All rights reserved.</p>
+    </footer>
+
+</body>
+</html>
+
